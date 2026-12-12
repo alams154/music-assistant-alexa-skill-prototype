@@ -212,6 +212,16 @@ else
   echo "Rebuilt existing skill: $SKILL_ID"
 fi
 
+# Save the skill ID next to the ASK credentials (the persistent volume in Docker): the
+# service checks incoming requests against it and reports it on /alexa/intents, so
+# Music Assistant can launch the skill by ID. SKILL_ID in the environment still wins.
+SKILL_ID_FILE="$ASK_CFG_DIR/music_assistant_skill_id"
+if printf '%s\n' "$SKILL_ID" > "$SKILL_ID_FILE"; then
+  echo "WROTE $SKILL_ID_FILE"
+else
+  echo "Could not save the skill ID to $SKILL_ID_FILE; set SKILL_ID=$SKILL_ID instead." >&2
+fi
+
 # Note: enablement must happen after interaction models are uploaded and built.
 # We'll poll model build status (if we uploaded models) and then attempt enablement.
 

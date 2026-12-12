@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from flask import jsonify, request
 import shared_store
+from skill_id_store import get_skill_id
 
 
 def register_routes(bp):
@@ -49,7 +50,10 @@ def register_routes(bp):
                 return jsonify({
                     'locale': locale,
                     'invocationName': invocation_name,
-                    'intents': intents_with_utterances
+                    'intents': intents_with_utterances,
+                    # lets Music Assistant launch the skill by ID: Alexa+ doesn't pass
+                    # its voice command ("ask music assistant to play audio") to the skill
+                    'skillId': get_skill_id() or None,
                 })
         except FileNotFoundError:
             return jsonify({

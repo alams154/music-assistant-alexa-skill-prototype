@@ -23,6 +23,7 @@ import logging
 from setup_helpers import sanitize_log, enqueue_setup_log, setup_reader_thread as _helpers_setup_reader_thread, read_master_loop as _helpers_read_master_loop
 from setup_helpers import ask_home_from_credentials_dir, has_functional_cli_config, prepare_cli_config_for_configure
 from signal_helpers import register_signal_handlers
+from skill_id_store import get_skill_id
 
 
 def _load_addon_options_into_env():
@@ -91,10 +92,11 @@ try:
 except Exception:
     pass
 # Without a skill ID ask-sdk skips the check that a request is meant for this skill.
-sb.skill_id = os.environ.get('SKILL_ID', '')
+# SKILL_ID wins; otherwise the ID the setup page saved is used.
+sb.skill_id = get_skill_id()
 if not sb.skill_id:
     # The setup page creates the skill, so a first run has no ID yet.
-    app.logger.warning('SKILL_ID is not set: accepting signed requests for any skill')
+    app.logger.warning('No skill ID yet (SKILL_ID unset, setup not run): accepting signed requests for any skill')
 app.config['ALEXA_SKILL'] = sb.create()   # the simulator page runs requests on it
 skill_adapter = SkillAdapter(
     skill=app.config['ALEXA_SKILL'],
