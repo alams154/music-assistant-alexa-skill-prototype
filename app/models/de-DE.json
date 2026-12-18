@@ -22,7 +22,10 @@
             "starte die musik",
             "starte die musik bitte",
             "spiele die musik",
-            "spiele die musik bitte"
+            "spiele die musik bitte",
+            "spiele audio",
+            "spiel audio",
+            "spiele musik"
           ]
         },
         {
@@ -65,7 +68,9 @@
         {
           "name": "AMAZON.NavigateHomeIntent",
           "samples": []
-        }
+        },
+        {"name": "AMAZON.NextIntent", "samples": []},
+        {"name": "AMAZON.PreviousIntent", "samples": []}
       ],
       "types": []
     }

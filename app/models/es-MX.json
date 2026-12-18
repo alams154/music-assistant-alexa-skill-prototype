@@ -36,7 +36,11 @@
             "pon la música",
             "pon la música por favor",
             "pone la música",
-            "pone la música por favor"
+            "pone la música por favor",
+            "reproduzca audio",
+            "reproduce audio",
+            "reproducir audio",
+            "reproduzca música"
           ]
         },
         {
@@ -69,7 +73,10 @@
         },
         {
           "name": "AMAZON.StartOverIntent"
-        }
+        },
+        {"name": "AMAZON.NextIntent", "samples": []},
+        {"name": "AMAZON.PreviousIntent", "samples": []},
+        {"name": "AMAZON.FallbackIntent", "samples": []}
       ]
     }
   }

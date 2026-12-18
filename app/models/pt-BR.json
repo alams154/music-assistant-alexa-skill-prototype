@@ -36,7 +36,10 @@
                         "reproduzir a música por favor",
                         "coloca minha rádio",
                         "coloca a rádio",
-                        "coloca a música"
+                        "coloca a música",
+                        "reproduzir áudio",
+                        "reproduzir audio",
+                        "reproduza áudio"
                     ]
                 },
                 {
@@ -79,7 +82,9 @@
                 {
                     "name": "AMAZON.FallbackIntent",
                     "samples": []
-                }
+                },
+                {"name": "AMAZON.NextIntent", "samples": []},
+                {"name": "AMAZON.PreviousIntent", "samples": []}
             ],
             "types": []
         }

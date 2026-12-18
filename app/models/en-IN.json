@@ -22,7 +22,8 @@
                         "start the music",
                         "start the music please",
                         "play the music",
-                        "play the music please"
+                        "play the music please",
+                        "play audio"
                     ]
                 },
                 {
@@ -62,7 +63,9 @@
                 {
                     "name": "AMAZON.FallbackIntent",
                     "samples": []
-                }
+                },
+                {"name": "AMAZON.NextIntent", "samples": []},
+                {"name": "AMAZON.PreviousIntent", "samples": []}
             ],
             "types": []
         }
