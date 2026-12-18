@@ -35,6 +35,10 @@ DOC = json.loads((Path(lf.__file__).parent / "apl_document.json").read_text(enco
 def _isolated(monkeypatch):
     """Map the test Echo to PLAYER, record MA commands, never touch the network."""
     calls = []
+    # Importing app sets the shared skill builder's ID from SKILL_ID (set in the
+    # container); the test envelopes carry no skill ID, so keep the check off.
+    monkeypatch.delenv("SKILL_ID", raising=False)
+    monkeypatch.setattr(lf.sb, "skill_id", "")
     monkeypatch.setattr(lf.device_mapping, "get_player_for_device", lambda d: PLAYER if d == "d" else None)
     monkeypatch.setattr(ma_control, "send_player_command",
                         lambda p, c, ref_item_id=None: calls.append((p, c, ref_item_id)) or True)
